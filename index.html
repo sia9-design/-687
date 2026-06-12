@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alternate You | اكتشف جميع احتمالات مستقبلك</title>
+    
+    <!-- خط تجوال من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --secondary: #06b6d4;
+            --accent: #8b5cf6;
+            --bg-light: #f8fafc;
+            --bg-dark: #0f172a;
+            --text-dark: #1e293b;
+            --text-light: #f1f5f9;
+            --card-bg: #ffffff;
+            --gradient: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- Header --- */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .btn {
+            background: var(--gradient);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-family: inherit;
+            font-weight: 700;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            text-align: center;
+            background: radial-gradient(circle at top right, rgba(139, 92, 246, 0.1), transparent),
+                        radial-gradient(circle at bottom left, rgba(6, 182, 212, 0.1), transparent);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: #64748b;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* --- How it Works --- */
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background: var(--gradient);
+            margin: 1rem auto 0;
+            border-radius: 2px;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--card-bg);
+            padding: 2rem;
+            border-radius: 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+            border: 1px solid #e2e8f0;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .step-icon {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        /* --- Generator Form --- */
+        .generator-container {
+            background: var(--card-bg);
+            border-radius: 1.5rem;
+            padding: 3rem;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            padding: 0.75rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .scenarios {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .scenario-option {
+            position: relative;
+        }
+
+        .scenario-option input {
+            position: absolute;
+            opacity: 0;
+        }
+
+        .scenario-label {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1.5rem;
+            border: 2px solid #e2e8f0;
+            border-radius: 1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .scenario-option input:checked + .scenario-label {
+            border-color: var(--primary);
+            background: rgba(79, 70, 229, 0.05);
+            color: var(--primary);
+        }
+
+        .scenario-label i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- AI Loading State --- */
+        .ai-loading {
+            display: none;
+            text-align: center;
+            padding: 3rem;
+        }
+
+        .ai-loading.active {
+            display: block;
+        }
+
+        .spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid #e2e8f0;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            font-size: 1.2rem;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* --- Results Section --- */
+        .results-container {
+            display: none;
+            margin-top: 3rem;
+        }
+
+        .results-container.active {
+            display: block;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .version-card {
+            background: white;
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-right: 5px solid var(--primary);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .version-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient);
+        }
+
+        .version-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .version-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .version-badge {
+            background: rgba(6, 182, 212, 0.1);
+            color: var(--secondary);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .metric {
+            background: var(--bg-light);
+            padding: 1rem;
+            border-radius: 0.5rem;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .metric-label {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .details-list {
+            list-style: none;
+        }
+
+        .details-list li {
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+        }
+
+        .details-list i {
+            color: var(--secondary);
+            margin-top: 0.25rem;
+        }
+
+        .action-steps {
+            background: rgba(79, 70, 229, 0.05);
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            margin-top: 1.5rem;
+        }
+
+        .action-steps h4 {
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* --- Features --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 1rem;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px -5px rgba(79, 70, 229, 0.1);
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background: rgba(79, 70, 229, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background: var(--bg-dark);
+            color: var(--text-light);
+            padding: 4rem 2rem 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1.5rem;
+            color: white;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-section a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--secondary);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 3rem;
+            margin-top: 3rem;
+            border-top: 1px solid #334155;
+            color: #64748b;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; } /* يمكن إضافة قائمة هامبرغر هنا */
+            .generator-container { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fa-solid fa-infinity"></i>
+                Alternate You
+            </div>
+            <ul class="nav-links">
+                <li><a href="#how-it-works">كيف تعمل؟</a></li>
+                <li><a href="#generator">جرب الآن</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#community">المجتمع</a></li>
+            </ul>
+            <a href="#generator" class="btn">ابدأ رحلتك</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>مستقبلك ليس واحدًا...<br><span>اكتشف جميع احتمالاته</span></h1>
+        <p>منصة تعتمد على الذكاء الاصطناعي لتوليد نسخ متعددة من مستقبلك بناءً على القرارات التي يمكن أن تتخذها اليوم. ماذا كان سيحدث لو اخترت طريقًا مختلفًا؟</p>
+        <a href="#generator" class="btn" style="padding: 1rem 2.5rem; font-size: 1.1rem;">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            اكتشف نسختك البديلة
+        </a>
+    </section>
+
+    <!-- How it Works -->
+    <section id="how-it-works" class="section">
+        <h2 class="section-title">كيف تعمل المنصة؟</h2>
+        <div class="steps-grid">
+            <div class="step-card">
+                <div class="step-icon"><i class="fa-solid fa-user-pen"></i></div>
+                <h3>1. أدخل بياناتك</h3>
+                <p>شاركنا عمرك، دراستك، مهاراتك، أهدافك، ووضعك المالي الحالي.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon"><i class="fa-solid fa-route"></i></div>
+                <h3>2. اختر سيناريو</h3>
+                <p>ماذا لو تعلمت لغة جديدة؟ سافرت؟ بدأت مشروعك؟ أو غيرت مجالك؟</p>
+            </div>
+            <div class="step-card">
+                <div class="step-icon"><i class="fa-solid fa-brain"></i></div>
+                <h3>3. الذكاء الاصطناعي يبني مستقبلك</h3>
+                <p>نقوم بمحاكاة دقيقة لتوليد 3 نسخ مستقبلية مع تفاصيل الدخل، المهارات، والتحديات.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Generator Section -->
+    <section id="generator" class="section">
+        <h2 class="section-title">محاكي المستقبل</h2>
+        <div class="generator-container">
+            <form id="futureForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label>الاسم</label>
+                        <input type="text" id="userName" placeholder="مثال: سارة" required>
+                    </div>
+                    <div class="form-group">
+                        <label>العمر</label>
+                        <input type="number" id="userAge" placeholder="25" required>
+                    </div>
+                    <div class="form-group">
+                        <label>المؤهل الدراسي</label>
+                        <select id="userEdu">
+                            <option>ثانوية عامة</option>
+                            <option>بكالوريوس</option>
+                            <option>ماجستير</option>
+                            <option>دكتوراه</option>
+                            <option>تعليم ذاتي</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>المهارات الحالية</label>
+                        <input type="text" id="userSkills" placeholder="مثال: كتابة، تسويق، برمجة" required>
+                    </div>
+                    <div class="form-group">
+                        <label>الوضع المالي الحالي</label>
+                        <select id="userFinance">
+                            <option>محدود</option>
+                            <option>متوسط</option>
+                            <option>جيد</option>
+                            <option>مستقل مالياً</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>الهدف الرئيسي</label>
+                        <input type="text" id="userGoal" placeholder="مثال: الاستقلال المالي، السفر" required>
+                    </div>
+                </div>
+
+                <h3 style="margin-bottom: 1rem; text-align: center;">اختر السيناريو الذي تريد استكشافه:</h3>
+                <div class="scenarios">
+                    <div class="scenario-option">
+                        <input type="radio" name="scenario" id="sc1" value="business" checked>
+                        <label for="sc1" class="scenario-label">
+                            <i class="fa-solid fa-rocket"></i>
+                            <span>بدء مشروع إلكتروني</span>
+                        </label>
+                    </div>
+                    <div class="scenario-option">
+                        <input type="radio" name="scenario" id="sc2" value="travel">
+                        <label for="sc2" class="scenario-label">
+                            <i class="fa-solid fa-plane-departure"></i>
+                            <span>السفر للخارج (كندا/أوروبا)</span>
+                        </label>
+                    </div>
+                    <div class="scenario-option">
+                        <input type="radio" name="scenario" id="sc3" value="skill">
+                        <label for="sc3" class="scenario-label">
+                            <i class="fa-solid fa-language"></i>
+                            <span>تعلم مهارة جديدة (يابانية/برمجة)</span>
+                        </label>
+                    </div>
+                    <div class="scenario-option">
+                        <input type="radio" name="scenario" id="sc4" value="career">
+                        <label for="sc4" class="scenario-label">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <span>تغيير المسار المهني تماماً</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div style="text-align: center;">
+                    <button type="submit" class="btn" style="width: 100%; max-width: 400px; padding: 1rem; font-size: 1.1rem;">
+                        <i class="fa-solid fa-microchip"></i>
+                        توليد النسخ المستقبلية
+                    </button>
+                </div>
+            </form>
+
+            <!-- AI Loading -->
+            <div id="aiLoading" class="ai-loading">
+                <div class="spinner"></div>
+                <div class="loading-text" id="loadingText">جاري تحليل بياناتك...</div>
+                <p style="color: #64748b; margin-top: 0.5rem;">يقوم الذكاء الاصطناعي بمحاكاة 10,000+ سيناريو محتمل</p>
+            </div>
+
+            <!-- Results -->
+            <div id="resultsContainer" class="results-container">
+                <h3 style="text-align: center; margin-bottom: 2rem; font-size: 1.8rem;">
+                    نتائج المحاكاة لـ <span id="resultName" style="color: var(--primary);"></span>
+                </h3>
+                
+                <div id="versionsList">
+                    <!-- سيتم ملء هذا القسم بواسطة JavaScript -->
+                </div>
+
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button class="btn" onclick="resetForm()">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        استكشاف سيناريو آخر
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section" style="background: white; margin-top: 4rem; padding-top: 5rem; padding-bottom: 5rem; max-width: 100%;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+            <h2 class="section-title">لماذا Alternate You؟</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+                    <h3>مستشار حياة بالذكاء الاصطناعي</h3>
+                    <p>تحليلات مبنية على بيانات حقيقية وسيناريوهات منطقية، ليس مجرد تخمين.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>محاكاة مستقبلية طويلة المدى</h3>
+                    <p>توقعات للدخل، المهارات المكتسبة، والتحديات حتى 10 سنوات قادمة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-gamepad"></i></div>
+                    <h3>نظام مستويات وإنجازات</h3>
+                    <p>اكسب نقاطاً وشارات كلما استكشفت مسارات جديدة وحققت خطوات عملية.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-users"></i></div>
+                    <h3>مجتمع المسارات المستقبلية</h3>
+                    <p>شارك نسختك المفضلة مع الآخرين واحصل على نصائح من من ساروا في هذا الطريق.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-scale-balanced"></i></div>
+                    <h3>مقارنة النسخ</h3>
+                    <p>قارن بين نسختك الحالية والنسخ البديلة لاتخاذ القرار الأصعب بثقة.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-list-check"></i></div>
+                    <h3>خطوات عملية فورية</h3>
+                    <p>لا نتركك مع الأحلام فقط، بل نعطيك خريطة طريق بخطوات قابلة للتنفيذ اليوم.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="logo" style="margin-bottom: 1rem; -webkit-text-fill-color: white;">
+                    <i class="fa-solid fa-infinity"></i>
+                    Alternate You
+                </div>
+                <p style="color: #94a3b8; line-height: 1.8;">
+                    معظم مواقع التواصل تعرض من أنت الآن.<br>
+                    أما نحن، فنعرض من يمكن أن تصبح في المستقبل.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <ul>
+                    <li><a href="#">عن المنصة</a></li>
+                    <li><a href="#">كيف تعمل؟</a></li>
+                    <li><a href="#">الأسعار</a></li>
+                    <li><a href="#">المدونة</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>الدعم</h3>
+                <ul>
+                    <li><a href="#">مركز المساعدة</a></li>
+                    <li><a href="#">سياسة الخصوصية</a></li>
+                    <li><a href="#">شروط الاستخدام</a></li>
+                    <li><a href="#">تواصل معنا</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>تابعنا</h3>
+                <div style="display: flex; gap: 1rem; font-size: 1.5rem;">
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2026 Alternate You. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        document.getElementById('futureForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // إخفاء النموذج وإظهار التحميل
+            document.getElementById('futureForm').style.display = 'none';
+            document.getElementById('aiLoading').classList.add('active');
+            
+            const name = document.getElementById('userName').value;
+            const scenario = document.querySelector('input[name="scenario"]:checked').value;
+            
+            // محاكاة عملية التفكير للذكاء الاصطناعي
+            const loadingTexts = [
+                "جاري تحليل بياناتك الشخصية...",
+                "بناء السيناريوهات الاحتمالية...",
+                "حساب مؤشرات الدخل والمهارات...",
+                "تحديد التحديات والفرص...",
+                "جاري تجميع النسخ المستقبلية..."
+            ];
+            
+            let step = 0;
+            const textInterval = setInterval(() => {
+                if (step < loadingTexts.length) {
+                    document.getElementById('loadingText').textContent = loadingTexts[step];
+                    step++;
+                }
+            }, 600);
+
+            // بعد 3.5 ثانية، إظهار النتائج
+            setTimeout(() => {
+                clearInterval(textInterval);
+                document.getElementById('aiLoading').classList.remove('active');
+                generateResults(name, scenario);
+                document.getElementById('resultsContainer').classList.add('active');
+                
+                // Scroll to results
+                document.getElementById('resultsContainer').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 3500);
+        });
+
+        function generateResults(name, scenario) {
+            document.getElementById('resultName').textContent = name;
+            const container = document.getElementById('versionsList');
+            container.innerHTML = ''; // مسح النتائج السابقة
+
+            // بيانات محاكاة مبنية على السيناريو المختار
+            const scenariosData = {
+                business: [
+                    {
+                        title: "النسخة A: رائدة الأعمال الناجحة",
+                        badge: "نمو سريع",
+                        story: `بدأت ${name} مشروعها الإلكتروني بصغيرة. بعد 5 سنوات، تمتلك شركة متوسطة الحجم تخدم عملاء في 3 دول عربية.`,
+                        income: "25,000 - 40,000 ريال/شهر",
+                        skills: "إدارة فرق، تسويق رقمي، تحليل بيانات",
+                        challenges: "ضغوط العمل، إدارة التدفق النقدي",
+                        opportunities: "التوسع لسوق خليجي، جذب مستثمرين",
+                        steps: ["سجل علامة تجارية", "ابنِ نموذج أولي (MVP)", "ابحث عن مرشد أعمال"]
+                    },
+                    {
+                        title: "النسخة B: المستقلة مالياً بحذر",
+                        badge: "استقرار",
+                        story: `نمت ${name} مشروعها ببطء وثبات. تركز على الربحية الفورية بدلاً من التوسع السريع، مما وفر لها استقراراً مالياً ممتازاً.`,
+                        income: "15,000 - 20,000 ريال/شهر",
+                        skills: "إدارة مالية، مبيعات، خدمة عملاء",
+                        challenges: "منافسة محلية، صعوبة التوظيف",
+                        opportunities: "إطلاق دورات تدريبية، شراكات محلية",
+                        steps: ["ضع خطة مالية لـ 6 أشهر", "أتمتة المهام المتكررة", "ابنِ شبكة علاقات محلية"]
+                    },
+                    {
+                        title: "النسخة C: المحترفة الحرة (Freelancer)",
+                        badge: "مرونة عالية",
+                        story: `قررت ${name} عدم بناء شركة تقليدية، بل عملت كمستقلة محترفة. تعمل من أي مكان ولديها عملاء ثابتون يدفعون مقابل خبرتها.`,
+                        income: "10,000 - 18,000 ريال/شهر",
+                        skills: "تفاوض، إدارة وقت، تخصص عميق",
+                        challenges: "عدم استقرار الدخل أحياناً، العزلة",
+                        opportunities: "العمل مع شركات عالمية عن بعد",
+                        steps: ["طور ملف أعمال (Portfolio)", "انضم لمنصات عمل حر عالمية", "خصص 20% من الدخل للطوارئ"]
+                    }
+                ],
+                travel: [
+                    {
+                        title: "النسخة A: المقيمة الدولية",
+                        badge: "انفتاح ثقافي",
+                        story: `سافرت ${name} إلى كندا، واستطاعت خلال 3 سنوات الحصول على إقامة دائمة. تعمل في مجالها مع زملاء من 15 جنسية مختلفة.`,
+                        income: "4,000 - 6,000 دولار كندي/شهر",
+                        skills: "لغة إنجليزية متقدمة، تكيف ثقافي، شبكات دولية",
+                        challenges: "الحنين للوطن، تكلفة المعيشة العالية",
+                        opportunities: "جنسية ثانية، سفر لأوروبا بسهولة",
+                        steps: ["ابدأ تعلم اللغة فوراً", "قيم مؤهلاتك المعادلة", "وفر 6 أشهر مصاريف معيشة"]
+                    },
+                    {
+                        title: "النسخة B: الرحالة الرقمية",
+                        badge: "حرية جغرافية",
+                        story: `لم تستقر ${name} في دولة واحدة، بل عملت عن بعد وسافرت بين 5 دول، مما وسع آفاقها بشكل هائل وأدخلها مجتمع الرحالة الرقميين.`,
+                        income: "متفاوت (12,000 - 25,000 ريال/شهر)",
+                        skills: "عمل عن بعد، إدارة ذاتية، لغات متعددة",
+                        challenges: "تأشيرات السفر، عدم الاستقرار المكاني",
+                        opportunities: "بناء جمهور على وسائل التواصل، استشارات سفر",
+                        steps: ["طور مهارة يمكن أداؤها عن بعد", "استخرج جواز سفر قوي", "انضم لمجتمعات Digital Nomads"]
+                    },
+                    {
+                        title: "النسخة C: العائدة بخبرة عالمية",
+                        badge: "قيمة مضافة",
+                        story: `سافرت ${name} للدراسة أو العمل لمدة سنتين، ثم عادت لبلدها الأصلي لتؤسس مشروعاً أو تشغل منصباً قيادياً مستفيدة من الخبرة العالمية.`,
+                        income: "20,000 - 35,000 ريال/شهر",
+                        skills: "قيادة عالمية، لغات، معايير جودة دولية",
+                        challenges: "صدمة العودة العكسية، إيجاد بيئة عمل مناسبة",
+                        opportunities: "مناصب إدارية عليا، استشارات للشركات المحلية",
+                        steps: ["وثق إنجازاتك بالخارج", "تواصل مع شركات محلية قبل العودة", "استثمر في شبكة علاقاتك المحلية"]
+                    }
+                ],
+                skill: [
+                    {
+                        title: "النسخة A: الخبيرة المعتمدة",
+                        badge: "تميز مهني",
+                        story: `أتقنت ${name} اللغة اليابانية (أو المهارة المختارة) وحصلت على شهادات عليا. أصبحت مرجعاً في هذا المجال وتترجم أو تعمل مع شركات كبرى.`,
+                        income: "18,000 - 30,000 ريال/شهر",
+                        skills: "إتقان تام، ترجمة متخصصة، فهم ثقافي عميق",
+                        challenges: "صعوبة المنحنى التعليمي، قلة الفرص المحلية أحياناً",
+                        opportunities: "العمل مع شركات يابانية/عالمية، التدريس",
+                        steps: ["سجل في معهد معتمد", "مارس يومياً لمدة ساعة", "سافر لبرنامج تبادل ثقافي"]
+                    },
+                    {
+                        title: "النسخة B: صانعة المحتوى المتخصصة",
+                        badge: "شعبية رقمية",
+                        story: `استخدمت ${name} مهارتها الجديدة لإنشاء محتوى تعليمي أو ترفيهي، وبنت مجتمعاً كبيراً يتعلم منها، مما فتح لها أبواب الدخل السلبي.`,
+                        income: "8,000 - 20,000 ريال/شهر (متزايد)",
+                        skills: "صناعة محتوى، تسويق ذاتي، تواصل",
+                        challenges: "استمرارية الإنتاج، خوارزميات المنصات",
+                        opportunities: "رعايات، منتجات رقمية، ورش عمل",
+                        steps: ["ابدأ قناة/مدونة اليوم", "قدم قيمة مجانية أولاً", "تفاعل مع مجتمعك يومياً"]
+                    },
+                    {
+                        title: "النسخة C: المدمجة للمهارات",
+                        badge: "ابتكار",
+                        story: `لم تغير ${name} وظيفتها، بل دمجَت المهارة الجديدة مع عملها الحالي، مما جعلها لا غنى عنها في شركتها وحصلت على ترقيات سريعة.`,
+                        income: "زيادة 30-50% عن الراتب الحالي",
+                        skills: "تعدد المهام، ابتكار عمليات، قيمة مضافة",
+                        challenges: "إثبات القيمة للإدارة، عبء العمل الإضافي",
+                        opportunities: "ترقية لمنصب إشرافي، مشاريع جانبية داخلية",
+                        steps: ["اقترح مشروعاً يدمج مهارتك الجديدة", "وثق النتائج والأرقام", "اطلب مسؤولية أكبر"]
+                    }
+                ],
+                career: [
+                    {
+                        title: "النسخة A: القائدة في المجال الجديد",
+                        badge: "نجاح كامل",
+                        story: `تركت ${name} وظيفتها القديمة وبدأت من الصفر في مجال شغفها. بعد 4 سنوات، أصبحت مديرة فريق وتعتبر من أبرز الأسماء في هذا المجال.`,
+                        income: "20,000 - 35,000 ريال/شهر",
+                        skills: "قيادة، تكيف، معرفة عميقة بالمجال الجديد",
+                        challenges: "انخفاض الدخل في السنة الأولى، تعلم من الصفر",
+                        opportunities: "مؤتمرات، كتابة كتب، استشارات",
+                        steps: ["خذ دورة مكثفة", "ابحث عن تدريب أو وظيفة مبتدئة", "ابنِ شبكة علاقات في المجال الجديد"]
+                    },
+                    {
+                        title: "النسخة B: صاحبة المشروع الهجين",
+                        badge: "أمان وإبداع",
+                        story: `حافظت ${name} على وظيفتها الأساسية للدخل الثابت، لكن بدأت مشروعاً جانبياً في مجالها الجديد، والذي نما ليصبح مصدر دخل رئيسي بعد 3 سنوات.`,
+                        income: "راتب ثابت + 10,000 ريال/شهر من المشروع",
+                        skills: "إدارة وقت صارمة، ريادة أعمال، مرونة",
+                        challenges: "الإرهاق، العمل في عطلات نهاية الأسبوع",
+                        opportunities: "التحول الكامل للمشروع عندما ينضج",
+                        steps: ["خصص ساعتين يومياً للمشروع", "أتمتة المهام في الوظيفة الأساسية", "اختبر السوق بمنتج بسيط"]
+                    },
+                    {
+                        title: "النسخة C: المستكشفة الحذرة",
+                        badge: "انتقال سلس",
+                        story: `قررت ${name} عدم المخاطرة الكاملة، بل انتقلت لوظيفة في شركة أخرى تجمع بين مهارات القديمة وبعض عناصر المجال الجديد الذي تطمح إليه.`,
+                        income: "15,000 - 22,000 ريال/شهر",
+                        skills: "تفاوض، نقل مهارات قابلة للتحويل",
+                        challenges: "قد لا يكون المجال الجديد نقياً 100%",
+                        opportunities: "تطور تدريجي آمن، تعلم مستمر",
+                        steps: ["حدد المهارات القابلة للنقل", "عدّل سيرتك الذاتية لتركز على هذا الجانب", "تقدم لوظائف جسر (Bridge Jobs)"]
+                    }
+                ]
+            };
+
+            const data = scenariosData[scenario] || scenariosData.business;
+
+            data.forEach((version, index) => {
+                const card = document.createElement('div');
+                card.className = 'version-card';
+                card.innerHTML = `
+                    <div class="version-header">
+                        <div class="version-title">${version.title}</div>
+                        <div class="version-badge">${version.badge}</div>
+                    </div>
+                    
+                    <p style="margin-bottom: 1.5rem; color: #475569; font-size: 1.05rem;">${version.story}</p>
+                    
+                    <div class="metrics-grid">
+                        <div class="metric">
+                            <div class="metric-value" style="color: var(--primary);">${version.income}</div>
+                            <div class="metric-label">الدخل المتوقع</div>
+                        </div>
+                        <div class="metric">
+                            <div class="metric-value">${version.skills.split('،').length}+</div>
+                            <div class="metric-label">مهارات جديدة</div>
+                        </div>
+                    </div>
+
+                    <ul class="details-list">
+                        <li><i class="fa-solid fa-trophy"></i> <strong>الفرص:</strong> ${version.opportunities}</li>
+                        <li><i class="fa-solid fa-triangle-exclamation" style="color: #f59e0b;"></i> <strong>التحديات:</strong> ${version.challenges}</li>
+                    </ul>
+
+                    <div class="action-steps">
+                        <h4><i class="fa-solid fa-list-ol"></i> خطوات عملية للوصول لهذه النسخة:</h4>
+                        <ul style="list-style: none; padding-right: 1.5rem;">
+                            ${version.steps.map(step => `<li style="margin-bottom: 0.5rem; position: relative;"><i class="fa-solid fa-check" style="position: absolute; right: -1.5rem; color: var(--secondary);"></i> ${step}</li>`).join('')}
+                        </ul>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function resetForm() {
+            document.getElementById('futureForm').reset();
+            document.getElementById('futureForm').style.display = 'block';
+            document.getElementById('resultsContainer').classList.remove('active');
+            window.scrollTo({ top: document.getElementById('generator').offsetTop - 100, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
